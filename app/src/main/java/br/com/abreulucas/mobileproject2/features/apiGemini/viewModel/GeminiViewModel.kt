@@ -1,6 +1,7 @@
 package br.com.abreulucas.mobileproject2.features.apiGemini.viewModel
 
 import android.app.Application
+import br.com.abreulucas.mobileproject2.BuildConfig
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.abreulucas.mobileproject2.features.apiGemini.service.GeminiRetrofitInstance
@@ -22,7 +23,7 @@ class GeminiViewModel(application: Application) : AndroidViewModel(application) 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
 
-    private val apiKey = ""
+    private val apiKey = BuildConfig.GEMINI_API_KEY
 
     fun askGemini(prompt: String) {
         _isLoading.value = true

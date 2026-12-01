@@ -1,6 +1,7 @@
 package br.com.abreulucas.mobileproject2.features.apiRoboflow.viewmodel
 
 import android.app.Application
+import br.com.abreulucas.mobileproject2.BuildConfig
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
@@ -33,7 +34,7 @@ class RoboflowViewModel(
                 val base64 = Base64.getEncoder().encodeToString(imageBytes)
 
                 val request = RoboflowRequest(
-                    api_key = "",
+                    api_key = BuildConfig.ROBOFLOW_API_KEY,
                     inputs = mapOf("image" to image(type = "base64", value = base64))
                 )
 
